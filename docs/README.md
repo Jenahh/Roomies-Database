@@ -1,9 +1,11 @@
 # Report and evidence
 
+- Roomies-CSC4402-Project-Code.pdf: one-page code submission with clickable
+  repository and public demo links, following the latest Gradescope announcement.
 - Roomies-CSC4402-Expanded-Report.pdf: refreshed report with public URL, 18 relations,
   all five E-R panels, five main query results, and current interface illustrations.
 - Roomies-CSC4402-Expanded-Report.docx: editable version. Recheck pagination after edits.
-- Participation entries still need each teammate's confirmed actual responsibilities.
+- Participation entries include all six teammates' supplied responsibilities.
 - er-a through er-d retain the existing model and ISA triangle. er-e-expense-ledger
   adds bill detail, monthly recurrence and payment relationships. The combined
   Roomies-Expanded-ER-Diagrams.pdf contains all five full-size panels.

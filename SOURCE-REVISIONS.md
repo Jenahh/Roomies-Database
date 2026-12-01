@@ -2,7 +2,9 @@
 
 - Database source: Jenahh/Roomies-Database, expanded schema work at b73fa25;
   this integration started from dev c30e69a.
-- Public integration branch: honors-public-demo in Jenahh/Roomies-Database.
+- Canonical repository: https://github.com/Jenahh/Roomies-Database (main).
+- Integration and deployment branch: honors-public-demo; the completed project
+  is also merged into main and dev for repository browsing and submission.
 - Verified public deployment commit: 05153a128799abe473140efd56d928aa37bb7349.
 - Fixed frontend source: Jenahh/Roomies a294a7e4b2903a76be7d9a4319bf6a57825a8eae.
 - Original chore/request API contract: Jenahh/Roomies a08383b.
@@ -25,5 +27,5 @@ verified public address and restart checks. No paid-plan upgrade was performed.
 
 The refreshed PDF/DOCX contains all five E-R panels, the 18 relations, five main
 query outcomes, and current-build interface illustrations. Capture provenance is
-in docs/current-web-screenshots/README.md. Team participation still needs final
-confirmation; older CLI figures remain supplementary evidence.
+in docs/current-web-screenshots/README.md. The report includes all six supplied
+participation entries; older CLI figures remain supplementary evidence.

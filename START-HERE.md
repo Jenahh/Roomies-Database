@@ -2,9 +2,11 @@
 
 Public demo: https://roomies-web-production.up.railway.app/
 
-For the submission ZIP, extract it and open the `roomies4402` folder in VS Code.
-Run `python web_preview.py`, then open http://127.0.0.1:8080/demo/ . The compiled
-interface is included; no separate frontend install is required.
+The complete application is available at the public link above. For local use,
+open this repository folder in VS Code. The Python interfaces and tests need only
+Python 3.10+. Run `python web_preview.py` and open http://127.0.0.1:8080/demo/ for
+the database tools. To include the full Roomies interface locally, follow the
+frontend build steps in README.md; compiled assets are not tracked by Git.
 
 Run the checks:
 
@@ -19,5 +21,7 @@ The supplied seed is preserved. Local browser edits go to
 volume. Demo account selection is for fictional classroom identities.
 
 Read README.md for accounts, terminal menus, query results, rebuilding, and hosting.
-The report and full-size E-R figures are in docs/. Confirm team participation
-entries and the report's final page count before submission.
+The report and full-size E-R figures are in docs/. Submit the report PDF and a
+separate PDF containing https://github.com/Jenahh/Roomies-Database to Gradescope,
+as one group submission. All six participation entries are included. Verify the
+final PDF layout after any edits.

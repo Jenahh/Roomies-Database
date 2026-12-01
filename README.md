@@ -5,14 +5,36 @@ a responsive browser interface, and terminal interfaces.
 
 **Public demo:** https://roomies-web-production.up.railway.app/
 
+**Project repository:** https://github.com/Jenahh/Roomies-Database
+
+**Report:** [PDF](docs/Roomies-CSC4402-Expanded-Report.pdf) ·
+[editable Word document](docs/Roomies-CSC4402-Expanded-Report.docx).
+
+**Project Code submission PDF:** [repository and public demo links](docs/Roomies-CSC4402-Project-Code.pdf).
+
+## Submission
+
+The latest instructor instructions require two PDFs on Gradescope:
+
+1. **Project Report:** the final report PDF linked above. All six contribution
+   entries are included; recheck pagination if the team makes further edits.
+2. **Project Code:** a PDF containing the project repository link above. Include
+   the public demo link as well so the grader can try the running application.
+
+Submit once per group and add all group members. A code ZIP is no longer required
+by the updated submission announcement; the optional packaging scripts remain
+available. The report PDF must use the required single-column, single-spaced,
+11-point Arial format and stay within eight pages.
+
 The public site runs independently of the developer's computer. It uses fictional,
 shared demo identities. Select a person from the account menu; this is a classroom
 demonstration, not secure password authentication. Public changes are shared by
 visitors. The supplied submission database is a separate, reproducible seed.
 
-## Run the submitted ZIP locally
+## Run from GitHub locally
 
-1. Extract the entire ZIP. Open its `roomies4402` folder in VS Code.
+1. Clone this repository, or download and extract its GitHub source ZIP. Open the
+   folder containing `roomies.py` in VS Code.
 2. Install Python 3.10 or later. No pip packages are required for local use.
 3. In **Terminal > New Terminal**, run:
 
@@ -21,9 +43,12 @@ python web_preview.py
 ```
 
 Open http://127.0.0.1:8080/demo/ . Keep the terminal running; press Ctrl+C to stop.
-On Windows, `py` can replace `python`. The ZIP includes the compiled Roomies
-interface in `web/roomies`; Node.js and the other app repository are not needed
-to run that copy. The server creates `demo-local-honors.sqlite3` on first use and
+On Windows, `py` can replace `python`. The repository includes the Python API,
+CLI interfaces, and database tools. Compiled Roomies assets in `web/roomies`
+are ignored by Git; use the public demo for the complete Roomies interface,
+or follow **Build the Roomies interface locally** below. Without that build,
+the local preview provides the database tools and fallback expense forms.
+The server creates `demo-local-honors.sqlite3` on first use and
 keeps it across restarts. To start over, choose a new filename instead of deleting
 or overwriting your saved database:
 
@@ -63,7 +88,7 @@ The database supports the same core operations through CLI menus.
 
 ## Execute the database queries and tests
 
-From the extracted `roomies4402` folder:
+From the repository folder:
 
 ```powershell
 python roomies.py test
@@ -152,15 +177,26 @@ The Free plan has limited monthly usage and can pause when credit is exhausted.
 After the initial trial, select Free and redeploy to continue without a paid plan.
 See `RAILWAY-SETUP.md` for deployment and storage instructions.
 
-## Optional: rebuild the interface from source
+## Build the Roomies interface locally
 
-The submitted ZIP already contains a working compiled interface. For a rebuild,
-use Node.js 22+ and the existing Roomies source revision
-`a294a7e4b2903a76be7d9a4319bf6a57825a8eae` with `npm ci` completed:
+The complete interface is already available at the public demo URL. To build it
+locally, install Node.js 22+ and Git. From a terminal in this repository, create
+a separate frontend source checkout at the pinned revision:
 
 ```powershell
-python prepare_roomies.py --source ..\roomies-github-current --database-expenses
-node test_roomies_ledger.mjs
+git clone https://github.com/Jenahh/Roomies.git ../roomies-frontend
+git -C ../roomies-frontend checkout --detach a294a7e4b2903a76be7d9a4319bf6a57825a8eae
+npm --prefix ../roomies-frontend ci
+python prepare_roomies.py --source ../roomies-frontend --database-expenses
+python web_preview.py
+```
+
+Open http://127.0.0.1:8080/demo/ . If an existing checkout already has that
+revision and its dependencies installed, pass that folder to `--source` instead.
+For the optional finance-algorithm checks, run:
+
+```powershell
+node test_roomies_ledger.mjs ../roomies-frontend
 ```
 
 The adapter changes two modules in memory during compilation; it does not edit
@@ -169,10 +205,14 @@ The Dockerfile reproduces this build in a disposable stage and includes only
 compiled browser files in the final Python image. Source references are recorded
 in `SOURCE-REVISIONS.md`.
 
-## Submission files
+## Optional self-contained code archive
 
-Submit one final PDF report and one code ZIP to Gradescope. The report describes
-five primary test queries and up to five interface groups; supplementary queries,
-full-size figures, screenshots and transcripts are included under `docs/`.
-Confirm each person's actual participation, final PDF pagination, and any
-additional instructor-specific Honors requirements before submission.
+After building the interface, `python package_submission.py` creates a separate
+self-contained archive that includes compiled `web/roomies` assets. This archive
+can run with Python alone; a GitHub source ZIP does not include those ignored
+build assets. See `python package_submission.py --help` for packaging options.
+
+The report describes five primary test queries and five interface groups.
+Supplementary queries, full-size figures, screenshots and CLI transcripts are
+included under `docs/`. The public site demonstrates the online project; the
+fixed seed database and tests provide reproducible grading results.
