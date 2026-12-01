@@ -6,7 +6,7 @@ from pathlib import Path
 import sqlite3
 from expanded_api import handle_expanded
 from request_api import handle_requests, RequestError
-from roomies import connect, DEFAULT_DB
+from roomies import ask_id, connect, DEFAULT_DB
 
 
 def show(result):
@@ -45,7 +45,7 @@ def play(db):
             if option=='1':
                 run('GET','/api/database/households');continue
             if option=='2':
-                prop=int(input('Property ID: '));unit=input('New unit label: ');ra=input('RA ID (optional): ').strip()
+                prop=ask_id('Property ID: ');unit=input('New unit label: ');ra=input('RA ID (optional): ').strip()
                 run('POST','/api/database/households',{'propertyId':prop,'unit':unit,'raId':int(ra) if ra else None});continue
             if option=='7':
                 scope=input('Your role (resident, manager, ra): ').strip()
@@ -56,7 +56,7 @@ def play(db):
                     print('\nRequest',row['id'],row['description'],'current status:',row['status'])
                     show({'history':row['history']})
                 continue
-            household=int(input('Household ID: '));base=f'/api/database/households/{household}'
+            household=ask_id('Household ID: ');base=f'/api/database/households/{household}'
             if option=='3':
                 if input('Type DELETE to remove this empty household: ')=='DELETE':
                     run('DELETE',base)
@@ -69,9 +69,9 @@ def play(db):
             if not action:
                 continue
             if action=='d':
-                run('DELETE',base+'/'+kind+'/'+str(int(input('Record ID: '))));continue
+                run('DELETE',base+'/'+kind+'/'+str(ask_id('Record ID: ')));continue
             if action=='p' and kind=='expenses':
-                item=int(input('Expense ID: '));paid=input('Paid? (y/n): ').strip()
+                item=ask_id('Expense ID: ');paid=input('Paid? (y/n): ').strip()
                 if paid not in ('y','n'):
                     raise ValueError('Choose y or n.')
                 run('PATCH',base+'/expenses/'+str(item),{'paid':paid=='y'});continue
@@ -92,7 +92,7 @@ def play(db):
                 payload={'title':input('Title: '),'body':input('Message: ')}
             else:
                 run('GET',base+'/members')
-                payload={'userId':int(input('Resident ID: ')),'start':input('Start YYYY-MM-DD: '),'end':input('End YYYY-MM-DD: '),'rent':input('Monthly rent USD: ')}
+                payload={'userId':ask_id('Resident ID: '),'start':input('Start YYYY-MM-DD: '),'end':input('End YYYY-MM-DD: '),'rent':input('Monthly rent USD: ')}
             run('POST',base+'/'+kind,payload)
         except (RequestError,ValueError,TypeError,sqlite3.IntegrityError) as error:
             print('Not saved:',error)

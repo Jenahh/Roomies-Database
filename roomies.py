@@ -8,6 +8,14 @@ ROOT = Path(__file__).resolve().parent
 DEFAULT_DB = ROOT / "roomies-database.sqlite3"
 
 
+def ask_id(prompt):
+    """Read a numeric ID and give a readable message for other input."""
+    text = input(prompt).strip()
+    if not text.isdigit():
+        raise ValueError("Enter a numeric ID.")
+    return int(text)
+
+
 def connect(path):
     db = sqlite3.connect(path)
     db.execute("PRAGMA foreign_keys = ON")
@@ -62,7 +70,7 @@ def resident_menu(db, user_id):
         WHERE m.user_id = ?
         ORDER BY h.household_id
     """, (user_id,)))
-    household = int(input("Household ID: "))
+    household = ask_id("Household ID: ")
     membership = (household, user_id)
     if not db.execute("""
         SELECT 1 FROM HouseholdMember WHERE household_id = ? AND user_id = ?
@@ -125,19 +133,19 @@ def resident_action(db, household, user_id, choice):
             VALUES (?, ?, ?, ?)
         """, (*fields, household)))
     elif choice == "3":
-        chore = int(input("Chore ID: "))
+        chore = ask_id("Chore ID: ")
         fields = chore_fields(db, household)
         report_change(db.execute("""
             UPDATE Chore SET title = ?, due_date = ?, assigned_user_id = ?
             WHERE household_id = ? AND chore_id = ?
         """, (*fields, household, chore)))
     elif choice == "4":
-        chore = int(input("Chore ID: "))
+        chore = ask_id("Chore ID: ")
         report_change(db.execute("""
             UPDATE Chore SET status = 'Completed' WHERE household_id = ? AND chore_id = ?
         """, (household, chore)))
     elif choice == "5":
-        chore = int(input("Chore ID: "))
+        chore = ask_id("Chore ID: ")
         report_change(db.execute("""
             DELETE FROM Chore WHERE household_id = ? AND chore_id = ?
         """, (household, chore)))
@@ -218,7 +226,7 @@ def play(db):
             print("Choose a listed role.")
             continue
         try:
-            user_id = int(input("User ID: "))
+            user_id = ask_id("User ID: ")
             if not db.execute(f"SELECT 1 FROM {subtype} WHERE user_id = ?", (user_id,)).fetchone():
                 print("That account does not have the selected role.")
                 continue
